@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-scheme="river" data-schemes="river">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HackTheBox: The Needle · river</title>
+    <meta name="description" content="ctf&#39;s, cybersecurity, hackthebox, philosophy, everything">
+    <meta name="author" content="river">
+    <link rel="canonical" href="https://rivers.sh/posts/htb-theneedle/">
+    <meta property="og:site_name" content="river">
+    <meta property="og:title" content="HackTheBox: The Needle">
+    <meta property="og:description" content="ctf&#39;s, cybersecurity, hackthebox, philosophy, everything">
+    <meta property="og:url" content="https://rivers.sh/posts/htb-theneedle/">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://rivers.sh/images/og.jpg">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/atom+xml" title="river" href="/atom.xml">
+    <link rel="preload" href="/fonts/MesloLGS-Regular.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/syntax.css">
+    <script>
+    // Runs before first paint: restore the visitor's colour scheme and pick the
+    // background art, so neither flashes in after load.
+    (function () {
+      var d = document.documentElement;
+      try {
+        var s = localStorage.getItem("scheme");
+        if (s && d.getAttribute("data-schemes").split(" ").indexOf(s) !== -1) d.setAttribute("data-scheme", s);
+      } catch (e) {}
+      var art = ["/images/art/art1.jpg"];
+      if (!art.length) return;
+      var i = Math.floor(Math.random() * art.length);
+      try {
+        // don't show the same art twice in a row
+        var last = parseInt(localStorage.getItem("art-last"), 10);
+        if (art.length > 1 && i === last) i = (i + 1 + Math.floor(Math.random() * (art.length - 1))) % art.length;
+        localStorage.setItem("art-last", i);
+      } catch (e) {}
+      var a = typeof art[i] === "string" ? { src: art[i] } : art[i];
+      d.style.setProperty("--art", 'url("' + a.src + '")');
+      d.style.setProperty("--art-pos", a.position || "right bottom");
+      d.setAttribute("data-art", "");
+    })();
+    </script>
+</head>
+<body class="is-post">
+    <a class="skip-link" href="#main">skip to content</a>
+    <div class="page">
+        <header class="site-header">
+    <a class="site-title" href="/">river</a>
+    <nav class="site-nav" aria-label="site">
+        <ul><li><a href="/">home</a></li><li><a href="/blog/">blog</a></li><li><a href="/categories/">categories</a></li><li><a href="/tags/">tags</a></li><li><a href="/search/">search</a></li></ul>
+    </nav>
+</header>
+
+        <main id="main">
+<article class="post h-entry">
+    <header class="post-header">
+        <h1 class="post-title p-name">HackTheBox: The Needle</h1>
+        <!-- no whitespace between items: the "|" separators supply the spacing -->
+        <div class="post-meta"><time class="dt-published" datetime="2026-07-06">Jul 6, 2026</time><span class="post-locked">locked</span><span class="post-cats"><a href="/categories/htb/">HTB</a> › <a href="/categories/htb/hardware/">Hardware</a> › <a href="/categories/htb/hardware/very-easy/">Very Easy</a></span><span class="post-tags"><a class="p-category" href="/tags/hardware/">#Hardware</a> <a class="p-category" href="/tags/openwrt/">#OpenWRT</a> <a class="p-category" href="/tags/hackthebox/">#HackTheBox</a></span></div>
+        
+    </header>
+
+    
+    <details class="toc toc-inline" hidden>
+        <summary>contents</summary>
+        <nav aria-label="contents" data-toc></nav>
+    </details>
+    
+
+    <div class="prose e-content" tabindex="-1">
+
+        <form class="unlock" id="unlock">
+            <p><span class="prompt">$</span> sudo cat htb-theneedle.md</p>
+            <p class="unlock-line">
+                <label for="unlock-password">[sudo] password for guest:</label>
+                <input type="password" id="unlock-password" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+            </p>
+            <p class="unlock-status" id="unlock-status" role="status" aria-live="polite"></p>
+            <button type="submit" class="unlock-button">unlock</button>
+        </form>
+        <noscript><p>this post is encrypted, and unlocking it needs javascript.</p></noscript>
+        <script type="application/json" id="locked-payload">{"data":"kEgdwamA0zJ1xfCsDpOId6O8UZrc2fQ+pMSJ63eyGwQ6ygVDoG5Nz5wogxmuewpXtrZRMIxVqENEwqZ9CqL16vPZHO94ySW7+qYaX8H1oyQbIkxAdMzQVFtoHEikYqrIqoN4gJsZOnjncNs1EPdP3uwmEP+VwjcFwI7Ghc3olXYL+mTomV3FOudQFaXthUCDxRnvxcSp7vQRH3Q+d8R/hLFg+/MzqT5kY7fH8lkP15xDUE6r91tyeMmAMMbU/ByItMf7y3o+jW0zHD5sc55biTDlUKz1WNG3FTyIczj9xZwOKpDzYqM/H8mXZVxoycO+AdRdx5K9kQkSNl/1fwhFDimbwZPDbgNgpbNWWXWamPxbeGx15ZOSm9BsJAY1B6lz0iMeoOFPJyJqLP97561GA7Vu1nWK2DaKeVxGaIiG7Ntr0oh/h7BtnZxXHbqJTDHFNw6TTGOX2c8b3f3FSvyBcBFK9IBTlaNrBoh2ZMOAwGYODsQFk8ZwhrxiyyvM3on2jkzaVo1XLAFOK6X+qkT5k7OftBr3KZlmX2XW9UYAhMLv/g3B20NqiuDWyjHzjoyjHT7bPgw8akGCGuSJq6wq0648lf7sHrQgQxPKb6Ppavbp9v8V8Tv3o2tT4ZTrxdtxpGLhO+slmjrwxf7yf1e99II/T94fy4NUZi6PQWB0ztbCCU8WLLW3iEYOHccqGSNn9QS98pxRh05cnmrfjpPievwJ6w/UzFMMUcaL3zSoDmb68xF5fUCSFdFn0uQuyTDiGE2UbsaHnSIh5FzCQ0xHjaKyLYe/jq8LXmI2AKG+onDmSm1xw5wtEaXnaxbY/qwxnZPssp4owDCGiV4R2FWHwAO2CibmHSdJ3SWwAs4tzQb3Tp+QlGd636F6IBNeRiWF6lWru/5k+BEoH79bqGYN8Zm/DVYhSLf+y1bFsy+TbikAKPYppaTBuK+GR0EpVHwZTeAL55JRbfbMb+Ngk3JAMjpggBODL+ozGy6irQky7XYxokHSk4sKS/fg8PzQb/+UwnfLfCHDIRtQMmUzYi3KQ8mx/ar4636FUSZR0qtTeHFkG/7vL5ZqeZlzhKu1jocdsgap57wEqlrBpkQAS2AT7v4P+fEXU3/MINRURarYEFuQJ3CQOtmIgKEFnifiisJTsuSz0PK+IvVrKcSx2j4SC0a4iVrgIg7evHbzZALsMw9PG0gClKOvhF5WC1pC7pJ64bsrbO6bczDRNqXo+hsSUHHpoGD8LmaDILne4aUMAdoH91PqmDJJ9BryRRex8qRhXN0kfcMqKglAI8t+9fDv5S1CM1KQJRr+1ZQvjODwlA/ZnmytG4YPp6SDk9QYK7aKqZzX0A923wIwTWyURstjGJgLDWlrucrcZFTW+7Z9ejK65hWNJvw9kT91v2GZcoxzge5HGKkxDQbnyI3vW/fkv2xjTQm5dI//ygE7SkUO3dUxOS2/Nq5T0CdxvbX0jyZxfu8l9jp9QUirjWhwBh52ZtOix/xNCmFU05FKGIQqsiqKbltus6JBl5PbOiIhU16rOXKt8WVWH0Y1tA22Y7g8U0kPUNjR8J4O+71232d1f1pPqq8IsbVVtWQu2RmwOKyEX/uNDOC6mGHILIdvmV6+Mfbos7wxv28f2i26ufjD9AXKEkJXBVgKGRNuPQbxIXIkGjn5mn7Kzgqfa757tfbdITUrUoPgzyB1TpJot+FfVAHI1s2YsEIQzoT514eSHQnxSuoTqHAiruhNezPfTcyt7qTVaguK+mJcKKLJkb3ah66iVb5SmxD2H9ld+FPrueDjqtPgCC6A3Wbg9skWVxptru8b3CQxz2sfW7wcNRXQuC/IPdPnR38BDhgOJQCeYRB8Jd7JDdsjZsaeQ4w6A7uPN4YHSqfyHpoVdS2a5ndi7iP8fxKT8uG3+UC7kwqU6XsQNzVAZIOd52ODV85tIxaQayKe1Tt4ZLeElO0G+1zNf3yPOvrhUtO8HNjdFBga3n7XNomWX5kidcqraTz3jLBk2FsJp6rs5bdfeKNRiPZmJObaCAQQrpJ8nhPnDTFeqiToFGA3IrDmfm1armeepspFNXP162oYHYIbqaLibnmakAibV6DAHDJMdu6v0O8Xf5dpoJSbrc1VhU2YhQFUJssBfaYAp94OonyUHD3B3nlfD78WkyFreoEMx8uD+e6TM3sGbi2WZJS5sH5TW2NnElDMKZFISJlY1SdLBFhMGHHouzOw9xawaiNQZSXMmYOis3UVN29dhiaaEV7hbYVeGL0F41t+7hhUR2s3AWJ/9pkU4y6ym7o0f7bvuvWs3o3LrTC3JJ7FO6HWm6k+L15OgOWM82ojS/ZpDZZZ+MoM81Zo2tCk4iQdXlkxbEo8ChnIPZ/cZcclTs0XAZexMwtoLGzQPbGdBX0uP4c4/FMXvnfPgafa6lvMvek+G2iq6e//drCdZ2x1oenVuoqsd9NCBKX6BPnpxXMcc6vV5G7XfsVNV5GB7Yq3urH76g6hMy5Hg5v2T6PEoTSlx1fiNQLnAQQv35yIMsMzAD9dXn35ovZ1GLqbUIXoM6pM/gzo7ul3Xhaep6nVjZ4c3Cq6eA3tzABEGOA5/SwSZRHuu86ySrLiEO1sISRrzLrAiwn5iZX4w21Nzogo0EnOq1Hwmq6GZyB9I2s02K1Khhum2DDNMCPU79h08V9BI61GpgxipHzQxXfwuIgxr/ONYp16tYSyy/NvHCXcL1jizRPb0pQeQIsrqkDCCHwvp8FrpEf13wUcLoi5OVv4CyGfCl/hlpdJrljXOzyYglrU18vyyF5J4WM28lQU2JNhmidBluR+JwdDoFn7PwPJhho3k3HzKLDoh6b1SxqQ6CEeocC+mgh9D6Ghw024gh5W4LdRsMsteQqekkGY8tNt/QMgV03UikT2RvBdATnKhE3NE7XQMJq0/UYm6Xh35LWxxMbLZFaN8nANXaZJOFxPSjHvad37kr2R7gCZtXCoUHkVc4vA0AeA9zx0oKk8h9lmiNEbMQUxiykUhOVOOiueeVUl1O+QF6Q32qPkjxt8l8Bx+a4sO7SxD37VmTQRa2AWaCIDioTGiRcbfPAz7vJ60W/5MKoixUsLoUTMTZqalADKHvWPBTWMWT/8/JLOLKtoEmMZ4/M/d9cDBaNqszAP6M9O4naSVY4e/+0DhT8CA19nJeIFbA2/uzp3fb9KHBSMQq7sJhDmhzJIYckqVkB3Bp3k99DbTIjhVsttSOS4e68sozPiCE8c7hG+zP1NiFfd51MsUAVe5Q22nnrdVw7gWQ1ngdBveSh8wzRQNQoaq9vBLMQvu28VqLl+BV/nkF1amZaFxsyogWVcbRYe1uWdv5NB3DDnsQWGtxyhfWDc0axo/DvsZLaTMREl/cCRpkx62CcOFwbobhC+ofXgzHcC6RlhghTz4D6uAKjt//O5jtA47jKaW3bDXkzxUNxU4w9JN6nklrJmlViCWFSo+1KrnVSsG6grz7UoIQRix5EyBNHu8DI7WP4PpLT2h2LrYkSjcSkDxV616Bcl47KYUrCfN2wAme8ul//sFDPkJRYc8yR1shiozLxE3JmfSZe7JnwElXBAn73mfYacSq3d592WDIiVBxaO6NoMCos2v49zPPFI3fHmU2JRNyKOzTEG3SYpSL5g1GsDiz81fzH6lM75O848oCEqzcIvonY09O5B5ax5VcRBly8+yF3UpA8YjmMAsZYOgu0UW7TNaRZcorL9UOij4HWCgoqTjaAYDmCoOYRxnoR11TTbLxHIOCDGWxhJkbVGktLEEaWGW+lqPBqihlfplx+F4aSsM/aDsipnEd9L2Bs4nW3aQzLnxM0wFdUPbvWvKwGudGOaQDfDOBFoq7ega0hD5KQbG4Nq40SjdlhS7S6E4NaxZfDpLJG4x7LXEUeHo3YJPkWty4pPFKt8Wb1vX1Qg6jgYXJUNYbyUaYmBMBZWPd9JbvlITigTToEhNwB4kcgfYwJbL2YbXd5/l+kvH6CM7BAz6qutHu+aFFIowXeNxsa3/6wgaj5XbVyvQE+v9udRLfhu+rRHue6XWtYdEQzJXOGr8chR5xlPLV+ihmyX2aYHb8Q9EH7y0y/BnV24PGR+gfPCmqRB7jEuHCaV6L3XR+SxMhDyg1k5KFIYpbvz0hwKs3lHD34tO14ttSBwTNroS/Ho4HLU2MnVH2KmG4CMiUUAIF/xUK1IVbfDXyluhRqHOQ6o6Y1vzyBBi/rDfJKeo1XHoPlGluh8X80k2eh/kAGz5G0JNBWHbwVJQ0npvTczWtGneNR0GS4UHtx2ThlIMfuyvLnfp/kI8PM3o3uS5Xs8IssiuwZb","iter":600000,"kdf":"PBKDF2-SHA256","salt":"TQIR3V3+2dHrwNrBGqgZ8g==","v":1}</script>
+
+    </div>
+
+    <nav class="post-nav" aria-label="more posts">
+        <a class="prev" href="/posts/htb-lowlogic/" rel="prev"><span class="post-nav-label">‹ older</span>HackTheBox: lowlogic</a>
+        <a class="next" href="/posts/htb-debugginginterface/" rel="next"><span class="post-nav-label">newer ›</span>HackTheBox: Debugging Interface</a>
+    </nav>
+</article>
+
+<aside class="post-aside" aria-label="on this page">
+    <ul class="aside-actions">
+        <li><a href="/posts/htb-lowlogic/" title="older: HackTheBox: lowlogic" aria-label="older post">‹</a></li>
+        <li><a href="/posts/htb-debugginginterface/" title="newer: HackTheBox: Debugging Interface" aria-label="newer post">›</a></li>
+        <li><a href="#top" class="to-top" title="back to top" aria-label="back to top">↑</a></li>
+    </ul>
+    <nav class="toc toc-side" aria-label="contents" data-toc hidden></nav>
+</aside>
+
+        </main>
+        <footer class="site-footer">
+    <span class="footer-left">
+        <span>&copy; 2024–2026 river</span>
+        <button type="button" class="contact-button" aria-controls="toast" data-label="email" data-value="Y29udGFjdEByaXZlcnMuc2g=">email</button><button type="button" class="contact-button" aria-controls="toast" data-label="signal" data-value="cml2LjEzMzc=">signal</button><button type="button" class="contact-button" aria-controls="toast" data-label="pgp" data-value="QzREQiAxMjc3IDJCQjUgNDY1NyBFQjM3IDQxODQgOEE3QSAwOTQyIDFEQjQgODE4Mg==">pgp</button>
+    </span>
+    <span class="footer-links">
+        <a href="/atom.xml">atom</a>
+        <button type="button" class="scheme-toggle" title="switch colour scheme">scheme: <span class="scheme-name">river</span></button>
+    </span>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</footer>
+
+    </div>
+    <script src="/js/main.js" defer></script>
+    <script src="/js/unlock.js" defer></script>
+    
+    <script>
+    // oneko chases the cursor, so skip it on touch screens
+    (function () {
+      if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+      var s = document.createElement("script");
+      s.src = "/js/oneko.js";
+      document.body.appendChild(s);
+    })();
+    </script>
+    
+</body>
+</html>

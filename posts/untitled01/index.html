@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-scheme="river" data-schemes="river">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>untitled01 · river</title>
+    <meta name="description" content="ctf&#39;s, cybersecurity, hackthebox, philosophy, everything">
+    <meta name="author" content="river">
+    <link rel="canonical" href="https://rivers.sh/posts/untitled01/">
+    <meta property="og:site_name" content="river">
+    <meta property="og:title" content="untitled01">
+    <meta property="og:description" content="ctf&#39;s, cybersecurity, hackthebox, philosophy, everything">
+    <meta property="og:url" content="https://rivers.sh/posts/untitled01/">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://rivers.sh/images/og.jpg">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/atom+xml" title="river" href="/atom.xml">
+    <link rel="preload" href="/fonts/MesloLGS-Regular.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/syntax.css">
+    <script>
+    // Runs before first paint: restore the visitor's colour scheme and pick the
+    // background art, so neither flashes in after load.
+    (function () {
+      var d = document.documentElement;
+      try {
+        var s = localStorage.getItem("scheme");
+        if (s && d.getAttribute("data-schemes").split(" ").indexOf(s) !== -1) d.setAttribute("data-scheme", s);
+      } catch (e) {}
+      var art = ["/images/art/art1.jpg"];
+      if (!art.length) return;
+      var i = Math.floor(Math.random() * art.length);
+      try {
+        // don't show the same art twice in a row
+        var last = parseInt(localStorage.getItem("art-last"), 10);
+        if (art.length > 1 && i === last) i = (i + 1 + Math.floor(Math.random() * (art.length - 1))) % art.length;
+        localStorage.setItem("art-last", i);
+      } catch (e) {}
+      var a = typeof art[i] === "string" ? { src: art[i] } : art[i];
+      d.style.setProperty("--art", 'url("' + a.src + '")');
+      d.style.setProperty("--art-pos", a.position || "right bottom");
+      d.setAttribute("data-art", "");
+    })();
+    </script>
+</head>
+<body class="is-post">
+    <a class="skip-link" href="#main">skip to content</a>
+    <div class="page">
+        <header class="site-header">
+    <a class="site-title" href="/">river</a>
+    <nav class="site-nav" aria-label="site">
+        <ul><li><a href="/">home</a></li><li><a href="/blog/">blog</a></li><li><a href="/categories/">categories</a></li><li><a href="/tags/">tags</a></li><li><a href="/search/">search</a></li></ul>
+    </nav>
+</header>
+
+        <main id="main">
+<article class="post h-entry">
+    <header class="post-header">
+        <h1 class="post-title p-name">untitled01</h1>
+        <!-- no whitespace between items: the "|" separators supply the spacing -->
+        <div class="post-meta"><time class="dt-published" datetime="2025-07-18">Jul 18, 2025</time><span class="post-locked">locked</span><span class="post-cats"><a href="/categories/blog/">Blog</a></span></div>
+        
+    </header>
+
+    
+    <details class="toc toc-inline" hidden>
+        <summary>contents</summary>
+        <nav aria-label="contents" data-toc></nav>
+    </details>
+    
+
+    <div class="prose e-content" tabindex="-1">
+
+        <form class="unlock" id="unlock">
+            <p><span class="prompt">$</span> sudo cat untitled01.md</p>
+            <p class="unlock-line">
+                <label for="unlock-password">[sudo] password for guest:</label>
+                <input type="password" id="unlock-password" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+            </p>
+            <p class="unlock-status" id="unlock-status" role="status" aria-live="polite"></p>
+            <button type="submit" class="unlock-button">unlock</button>
+        </form>
+        <noscript><p>this post is encrypted, and unlocking it needs javascript.</p></noscript>
+        <script type="application/json" id="locked-payload">{"data":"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","iter":600000,"kdf":"PBKDF2-SHA256","salt":"Uz3kCM44zilPnfuh1RKvfg==","v":1}</script>
+
+    </div>
+
+    <nav class="post-nav" aria-label="more posts">
+        <a class="prev" href="/posts/picoctf-binaryinstrumentation2/" rel="prev"><span class="post-nav-label">‹ older</span>picoCTF: Binary Instrumentation II</a>
+        <a class="next" href="/posts/xmlrpc/" rel="next"><span class="post-nav-label">newer ›</span>wordpress xml-rpc vulnerability on a gov&#39;t contractor</a>
+    </nav>
+</article>
+
+<aside class="post-aside" aria-label="on this page">
+    <ul class="aside-actions">
+        <li><a href="/posts/picoctf-binaryinstrumentation2/" title="older: picoCTF: Binary Instrumentation II" aria-label="older post">‹</a></li>
+        <li><a href="/posts/xmlrpc/" title="newer: wordpress xml-rpc vulnerability on a gov&#39;t contractor" aria-label="newer post">›</a></li>
+        <li><a href="#top" class="to-top" title="back to top" aria-label="back to top">↑</a></li>
+    </ul>
+    <nav class="toc toc-side" aria-label="contents" data-toc hidden></nav>
+</aside>
+
+        </main>
+        <footer class="site-footer">
+    <span class="footer-left">
+        <span>&copy; 2024–2026 river</span>
+        <button type="button" class="contact-button" aria-controls="toast" data-label="email" data-value="Y29udGFjdEByaXZlcnMuc2g=">email</button><button type="button" class="contact-button" aria-controls="toast" data-label="signal" data-value="cml2LjEzMzc=">signal</button><button type="button" class="contact-button" aria-controls="toast" data-label="pgp" data-value="QzREQiAxMjc3IDJCQjUgNDY1NyBFQjM3IDQxODQgOEE3QSAwOTQyIDFEQjQgODE4Mg==">pgp</button>
+    </span>
+    <span class="footer-links">
+        <a href="/atom.xml">atom</a>
+        <button type="button" class="scheme-toggle" title="switch colour scheme">scheme: <span class="scheme-name">river</span></button>
+    </span>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</footer>
+
+    </div>
+    <script src="/js/main.js" defer></script>
+    <script src="/js/unlock.js" defer></script>
+    
+    <script>
+    // oneko chases the cursor, so skip it on touch screens
+    (function () {
+      if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+      var s = document.createElement("script");
+      s.src = "/js/oneko.js";
+      document.body.appendChild(s);
+    })();
+    </script>
+    
+</body>
+</html>
