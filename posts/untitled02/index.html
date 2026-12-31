@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-scheme="river" data-schemes="river">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>untitled02 · river</title>
+    <meta name="description" content="making computers sing">
+    <meta name="author" content="river">
+    <link rel="canonical" href="https://rivers.sh/posts/untitled02/">
+    <meta property="og:site_name" content="river">
+    <meta property="og:title" content="untitled02">
+    <meta property="og:description" content="making computers sing">
+    <meta property="og:url" content="https://rivers.sh/posts/untitled02/">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://rivers.sh/images/og.jpg">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/atom+xml" title="river" href="/atom.xml">
+    <link rel="preload" href="/fonts/MesloLGS-Regular.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/syntax.css">
+    <script>
+    // Runs before first paint: restore the visitor's colour scheme and pick the
+    // background art, so neither flashes in after load.
+    (function () {
+      var d = document.documentElement;
+      try {
+        var s = localStorage.getItem("scheme");
+        if (s && d.getAttribute("data-schemes").split(" ").indexOf(s) !== -1) d.setAttribute("data-scheme", s);
+      } catch (e) {}
+      var art = ["/images/art/art1.jpg"];
+      if (!art.length) return;
+      var i = Math.floor(Math.random() * art.length);
+      try {
+        // don't show the same art twice in a row
+        var last = parseInt(localStorage.getItem("art-last"), 10);
+        if (art.length > 1 && i === last) i = (i + 1 + Math.floor(Math.random() * (art.length - 1))) % art.length;
+        localStorage.setItem("art-last", i);
+      } catch (e) {}
+      var a = typeof art[i] === "string" ? { src: art[i] } : art[i];
+      d.style.setProperty("--art", 'url("' + a.src + '")');
+      d.style.setProperty("--art-pos", a.position || "right bottom");
+      d.setAttribute("data-art", "");
+    })();
+    </script>
+</head>
+<body class="is-post">
+    <a class="skip-link" href="#main">skip to content</a>
+    <div class="page">
+        <header class="site-header">
+    <a class="site-title" href="/">river</a>
+    <nav class="site-nav" aria-label="site">
+        <ul><li><a href="/">home</a></li><li><a href="/blog/">blog</a></li><li><a href="/categories/">categories</a></li><li><a href="/tags/">tags</a></li><li><a href="/search/">search</a></li></ul>
+    </nav>
+</header>
+
+        <main id="main">
+<article class="post h-entry">
+    <header class="post-header">
+        <h1 class="post-title p-name">untitled02</h1>
+        <!-- no whitespace between items: the "|" separators supply the spacing -->
+        <div class="post-meta"><time class="dt-published" datetime="2026-07-03">Jul 3, 2026</time><span class="post-locked">locked</span><span class="post-cats"><a href="/categories/blog/">Blog</a></span></div>
+        
+    </header>
+
+    
+    <details class="toc toc-inline" hidden>
+        <summary>contents</summary>
+        <nav aria-label="contents" data-toc></nav>
+    </details>
+    
+
+    <div class="prose e-content" tabindex="-1">
+
+        <form class="unlock" id="unlock">
+            <p><span class="prompt">$</span> sudo cat untitled02.md</p>
+            <p class="unlock-line">
+                <label for="unlock-password">[sudo] password for guest:</label>
+                <input type="password" id="unlock-password" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+            </p>
+            <p class="unlock-status" id="unlock-status" role="status" aria-live="polite"></p>
+            <button type="submit" class="unlock-button">unlock</button>
+        </form>
+        <noscript><p>this post is encrypted, and unlocking it needs javascript.</p></noscript>
+        <script type="application/json" id="locked-payload">{"data":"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","iter":600000,"kdf":"PBKDF2-SHA256","salt":"R7hfBE37EoS/+OqM0ovBCw==","v":1}</script>
+
+    </div>
+
+    <nav class="post-nav" aria-label="more posts">
+        <a class="prev" href="/posts/htb-espresso/" rel="prev"><span class="post-nav-label">‹ older</span>HackTheBox: Espresso</a>
+        <a class="next" href="/posts/htb-lowlogic/" rel="next"><span class="post-nav-label">newer ›</span>HackTheBox: lowlogic</a>
+    </nav>
+</article>
+
+<aside class="post-aside" aria-label="on this page">
+    <ul class="aside-actions">
+        <li><a href="/posts/htb-espresso/" title="older: HackTheBox: Espresso" aria-label="older post">‹</a></li>
+        <li><a href="/posts/htb-lowlogic/" title="newer: HackTheBox: lowlogic" aria-label="newer post">›</a></li>
+        <li><a href="#top" class="to-top" title="back to top" aria-label="back to top">↑</a></li>
+    </ul>
+    <nav class="toc toc-side" aria-label="contents" data-toc hidden></nav>
+</aside>
+
+        </main>
+        <footer class="site-footer">
+    <span class="footer-left">
+        <span>&copy; 2024–2026 river</span>
+        <button type="button" class="contact-button" aria-controls="toast" data-label="email" data-value="Y29udGFjdEByaXZlcnMuc2g=">email</button><button type="button" class="contact-button" aria-controls="toast" data-label="signal" data-value="cml2LjEzMzc=">signal</button><button type="button" class="contact-button" aria-controls="toast" data-label="pgp" data-value="QzREQiAxMjc3IDJCQjUgNDY1NyBFQjM3IDQxODQgOEE3QSAwOTQyIDFEQjQgODE4Mg==">pgp</button>
+    </span>
+    <span class="footer-links">
+        <a href="/atom.xml">atom</a>
+        <button type="button" class="scheme-toggle" title="switch colour scheme">scheme: <span class="scheme-name">river</span></button>
+    </span>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</footer>
+
+    </div>
+    <script src="/js/main.js" defer></script>
+    <script src="/js/unlock.js" defer></script>
+    
+    <script>
+    // oneko chases the cursor, so skip it on touch screens
+    (function () {
+      if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+      var s = document.createElement("script");
+      s.src = "/js/oneko.js";
+      document.body.appendChild(s);
+    })();
+    </script>
+    
+</body>
+</html>
